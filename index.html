@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cup2Eat – Edible Cups</title>
+<meta name="claude:search" content="Animated brand website for Cup2Eat, a maker of edible waffle cups for zero-waste drinking. A cup fills and disappears as you scroll, flavour cards tilt, and an interactive graph shows plastic cups avoided. Order by call, WhatsApp or email. Dark forest green and gold, similar to a product launch page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f1;--surface:#fff;--ink:#0d2a1f;--muted:#4b6358;--line:#cfdccf;--green:#0f3d2e;--gold:#c9a24b;--red:#e4572e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1f17;--surface:#11312a;--ink:#f1ead6;--muted:#a9bdb1;--line:#24493b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1f17;--surface:#11312a;--ink:#f1ead6;--muted:#a9bdb1;--line:#24493b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);z-index:20;padding-top:env(safe-area-inset-top,0px)}
+nav{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 22px;max-width:1120px;margin:0 auto;color:#f1ead6}
+nav b{font:800 24px "Bricolage Grotesque",sans-serif}
+nav a{text-decoration:none;font-weight:500}
+.btn{display:inline-block;background:var(--gold);color:#0f3d2e;padding:15px 28px;border-radius:999px;font-weight:500;text-decoration:none;border:0;cursor:pointer;font:500 17px "DM Sans",sans-serif;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(201,162,75,.4)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
+.dark{background:radial-gradient(110% 80% at 72% 35%,#17634a 0%,#0f3d2e 45%,#071c13 100%);color:#f1ead6}
+/* hero */
+.hero{min-height:100svh;padding:110px 0 60px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;width:100%}
+.hero h1{font-size:clamp(48px,10vw,118px);font-weight:800;letter-spacing:-3px}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln span{display:block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.ln:nth-child(2) span{animation-delay:.15s;color:var(--gold)}.ln:nth-child(3) span{animation-delay:.3s}
+@keyframes up{to{transform:none}}
+.hero p{max-width:28em;color:#d3dccb;font-size:19px;margin:24px 0 30px;opacity:0;animation:fade 1s .9s forwards}
+.cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade 1s 1.1s forwards}
+@keyframes fade{to{opacity:1}}
+.stage{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:480px;width:100%;margin:0 auto;perspective:900px}
+.orbit{position:absolute;inset:2%;border:1.5px dashed rgba(201,162,75,.55);border-radius:50%;animation:spin 26s linear infinite}
+.orbit span{position:absolute;width:104px;margin-left:-52px;margin-top:-17px;text-align:center;background:#f1ead6;color:#0f3d2e;border-radius:999px;padding:6px 0;font-weight:500;font-size:14px;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tilt{width:62%;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .25s}
+.tilt .cup{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
+.cup{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 36px rgba(0,0,0,.5))}
+.liq{transform:translateY(calc((1 - var(--f,0)) * 260px));transition:transform 4.2s cubic-bezier(.4,.1,.2,1)}
+.wave{animation:wave 2.6s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(-30px)}}
+.bub{fill:#fff;opacity:0;animation:rise 3.4s ease-in infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.7}100%{transform:translateY(-170px);opacity:0}}
+.mq{position:absolute;bottom:0;left:0;right:0;overflow:hidden;border-top:1px solid rgba(241,234,214,.2);padding:14px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 22s linear infinite;font:800 28px "Bricolage Grotesque",sans-serif;-webkit-text-stroke:1px #f1ead6;color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* story */
+.story{height:380vh;position:relative}
+.sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;max-width:1120px;margin:0 auto;padding:0 22px}
+.sticky .cupbox{width:min(360px,70%);margin:0 auto;transform:scale(var(--s,1)) rotate(var(--r,0deg));opacity:var(--o,1)}
+.sticky .liq{transition:none}
+.cap{position:absolute;opacity:0;transform:translateY(24px);transition:.5s;max-width:26em}
+.cap.on{opacity:1;transform:none}
+.cap h2{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:-2px;margin-bottom:14px}
+.cap p{color:#c3d3c6;margin:0;font-size:19px}
+.capbox{position:relative;height:300px}
+/* sections */
+section{padding:96px 0}
+h2.t{font-size:clamp(36px,6.5vw,68px);font-weight:800;letter-spacing:-1.5px;margin-bottom:16px}
+.lead{color:var(--muted);max-width:36em;margin:0 0 44px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.flv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.f{border-radius:32px;padding:26px;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;transform:perspective(800px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .2s;will-change:transform}
+.f .cup{position:absolute;top:18px;right:-10px;width:56%;transform:rotate(12deg);filter:drop-shadow(0 18px 20px rgba(0,0,0,.35))}
+.f h3{font-size:38px;position:relative}.f p{margin:6px 0 0;position:relative;max-width:16em}
+.f.c{background:#4a2a1b;color:#f6e3d1}.f.v{background:#f0dcae;color:#4a3410}.f.e{background:#2f6b4f;color:#eaf5e6}
+/* impact */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:34px;padding:30px}
+.imp{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+.big{font:800 clamp(44px,8vw,86px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-2px}
+.big small{display:block;font:400 16px "DM Sans",sans-serif;letter-spacing:0;color:var(--muted);margin-top:6px}
+input[type=range]{width:100%;accent-color:#c9a24b;margin:8px 0 24px}
+label{display:block;font-weight:500;margin:0 0 6px}
+svg.ch{width:100%;height:auto;display:block}
+.ch text{fill:var(--muted);font:13px "DM Sans",sans-serif}
+.ch .grid{stroke:var(--line);stroke-width:1}
+.lg{display:flex;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--muted);margin-top:8px}
+.lg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:2px solid var(--gold)}
+.steps div{padding:24px 18px 0 0;counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#0f3d2e;font-weight:500;margin:-42px 0 14px}
+.steps{counter-reset:s}.steps h3{font-size:24px;margin-bottom:6px}.steps p{margin:0;color:#c3d3c6}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+input,select{width:100%;font:inherit;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:16px}
+.contact a{display:block;text-decoration:none;font:800 28px "Bricolage Grotesque",sans-serif;margin:0 0 2px;word-break:break-all}
+.contact small{display:block;color:var(--muted);margin-bottom:22px}
+footer{padding:34px 0 50px;color:var(--muted);font-size:15px}
+@media (max-width:780px){.hero .wrap,.imp,.order{grid-template-columns:1fr}.sticky{grid-template-columns:1fr;align-content:center}.capbox{height:230px}.sticky .cupbox{width:min(220px,50%)}.stage{max-width:340px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="in"><path d="M42 60 H258 L226 340 Q224 356 208 356 H92 Q76 356 74 340 Z"/></clipPath>
+<linearGradient id="cone" x1="0" x2="1"><stop offset="0" stop-color="#b9763a"/><stop offset=".5" stop-color="#e8b574"/><stop offset="1" stop-color="#b9763a"/></linearGradient>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="#8a5424" stroke-width="2" opacity=".5"/></pattern>
+</defs></svg>
+
+<header class="hero dark">
+<nav><b>CUP2EAT</b><a href="#order">Order</a></nav>
+<div class="wrap">
+<div>
+<h1><span class="ln"><span>Drink it.</span></span><span class="ln"><span>Then eat</span></span><span class="ln"><span>the cup.</span></span></h1>
+<p>Cup2Eat makes crunchy, edible waffle cups in chocolate, vanilla and elaichi. No plastic, no paper, zero waste.</p>
+<div class="cta"><a class="btn" href="#order">Order now</a><a class="btn ghost" href="#impact">See the impact</a></div>
+</div>
+<div class="stage" aria-hidden="true" id="stage">
+<div class="orbit"><span style="left:50%;top:0">Chocolate</span><span style="left:93%;top:75%">Vanilla</span><span style="left:7%;top:75%">Elaichi</span></div>
+<div class="tilt" id="tilt"><div data-cup="#6b3d24" id="hc"></div></div>
+</div>
+</div>
+<div class="mq" aria-hidden="true"><div>Drink it ✦ Eat it ✦ Zero waste ✦ Drink it ✦ Eat it ✦ Zero waste ✦ Drink it ✦ Eat it ✦ Zero waste ✦ Drink it ✦ Eat it ✦ Zero waste ✦&nbsp;</div></div>
+</header>
+
+<div class="story dark" id="story">
+<div class="sticky">
+<div class="cupbox" id="sc"><div data-cup="#c98a4b"></div></div>
+<div class="capbox">
+<div class="cap on"><h2>Pour.</h2><p>Fill it with cold coffee, a shake, a lassi or a mocktail.</p></div>
+<div class="cap"><h2>Sip.</h2><p>The cup stays crisp and holds your drink while you enjoy it.</p></div>
+<div class="cap"><h2>Nothing left.</h2><p>Eat the cup. There is no waste to throw away.</p></div>
+</div>
+</div>
+</div>
+
+<section id="flavours">
+<div class="wrap">
+<h2 class="t rv">Three flavours</h2>
+<p class="lead rv">Premium cups with a crisp bite. Move over a card to tilt it.</p>
+<div class="flv">
+<div class="f c rv"><div data-cup="#e6c9a8"></div><h3>Chocolate</h3><p>Rich and deep. Made for cold coffee and shakes.</p></div>
+<div class="f v rv"><div data-cup="#fff4d6"></div><h3>Vanilla</h3><p>Our everyday classic. Light, sweet and crunchy.</p></div>
+<div class="f e rv"><div data-cup="#d8ecc2"></div><h3>Elaichi</h3><p>Warm cardamom for lassi and dessert drinks.</p></div>
+</div>
+</div>
+</section>
+
+<section id="impact" style="padding-top:0">
+<div class="wrap">
+<h2 class="t rv">See what you save</h2>
+<p class="lead rv">Tell us how many drinks you serve in a day. The graph shows the disposable cups you would stop throwing away.</p>
+<div class="panel imp rv">
+<div>
+<label for="cpd">Drinks per day: <b id="cv">500</b></label>
+<input id="cpd" type="range" min="50" max="5000" step="50" value="500">
+<div class="big" id="yr">0<small>cups not thrown away in a year</small></div>
+<div class="big" style="font-size:44px;margin-top:20px" id="mo">0<small>every month</small></div>
+</div>
+<div>
+<svg class="ch" viewBox="0 0 600 300" id="ch" role="img" aria-label="Line chart of cups avoided over twelve months">
+<g id="gr"></g>
+<path id="area" fill="rgba(228,87,46,.14)"/>
+<path id="pl" fill="none" stroke="#e4572e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="40" y1="260" x2="580" y2="260" stroke="#2f9e6b" stroke-width="4" stroke-linecap="round"/>
+<circle id="dot" r="7" fill="#e4572e"/>
+</svg>
+<div class="lg"><span><i style="background:#e4572e"></i>Disposable cups thrown away</span><span><i style="background:#2f9e6b"></i>Cup2Eat waste: none</span></div>
+</div>
+</div>
+<p class="note rv">Simple estimate: one disposable cup per drink, every day of the year.</p>
+</div>
+</section>
+
+<section class="dark">
+<div class="wrap">
+<h2 class="t rv">Packed to arrive whole</h2>
+<p class="lead rv" style="color:#c3d3c6">Edible cups are delicate, so every order is packed by hand and sealed.</p>
+<div class="steps rv">
+<div><h3>Wrapped</h3><p>Cups are stacked and wrapped in clear protective packing.</p></div>
+<div><h3>Boxed</h3><p>Premium packing inside strong cartons.</p></div>
+<div><h3>Sealed</h3><p>Each box is taped and marked sealed.</p></div>
+<div><h3>Dispatched</h3><p>Sent straight to your door.</p></div>
+</div>
+</div>
+</section>
+
+<section id="order">
+<div class="wrap order">
+<div class="panel rv">
+<h2 class="t" style="font-size:38px">Place an order</h2>
+<p class="lead" style="margin-bottom:22px">Pick a flavour and send it on WhatsApp.</p>
+<label for="n">Your name</label><input id="n" placeholder="Name">
+<label for="fl">Flavour</label>
+<select id="fl"><option>Chocolate</option><option>Vanilla</option><option>Elaichi</option><option>Mixed</option></select>
+<label for="q">Quantity</label><input id="q" type="number" min="1" value="100">
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+</div>
+<div class="contact rv">
+<h2 class="t" style="font-size:38px">Talk to Varun</h2>
+<p class="lead" style="margin-bottom:22px">Founder of Cup2Eat. Call, email or message on Instagram.</p>
+<a href="tel:+919818192575">098181 92575</a><small>Call</small>
+<a href="mailto:varunkhera6@gmail.com">varunkhera6@gmail.com</a><small>Email</small>
+<a href="https://www.instagram.com/cup2eat/" target="_blank" rel="noopener">@cup2eat</a><small>Instagram</small>
+</div>
+</div>
+</section>
+<footer><div class="wrap">© Cup2Eat. Revolutionizing the way you drink.</div></footer>
+
+<script>
+(function(){
+var W='M-40 110 Q-10 96 20 110 T80 110 T140 110 T200 110 T260 110 T320 110 V400 H-40Z',P='M42 60 H258 L226 340 Q224 356 208 356 H92 Q76 356 74 340 Z';
+document.querySelectorAll('[data-cup]').forEach(function(el){
+el.innerHTML='<svg class="cup" viewBox="0 0 300 380" aria-hidden="true"><path d="'+P+'" fill="url(#cone)"/><g clip-path="url(#in)"><g class="liq"><g class="wave"><path d="'+W+'" fill="'+el.dataset.cup+'"/></g><circle class="bub" cx="120" cy="330" r="6"/><circle class="bub" cx="170" cy="340" r="4" style="animation-delay:1.1s"/><circle class="bub" cx="205" cy="325" r="5" style="animation-delay:2s"/></g></g><path d="'+P+'" fill="url(#grid)"/><rect x="36" y="48" width="228" height="18" rx="9" fill="#e8b574"/></svg>';
+el.querySelector('.liq').style.setProperty('--f',el.closest('.f')?0.78:0)});
+var hl=document.querySelector('#hc .liq');setTimeout(function(){hl.style.setProperty('--f',1)},500);
+/* tilt */
+var tl=document.getElementById('tilt'),st=document.getElementById('stage');
+st.parentNode.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tl.style.setProperty('--ry',x*30+'deg');tl.style.setProperty('--rx',-y*24+'deg')});
+document.querySelectorAll('.f').forEach(function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*16+'deg');c.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*16+'deg')});
+c.addEventListener('pointerleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
+/* scroll story */
+var story=document.getElementById('story'),sc=document.getElementById('sc'),sl=sc.querySelector('.liq'),caps=story.querySelectorAll('.cap'),bar=document.getElementById('bar');
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function scroll(){
+var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+var r=story.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight)),f,s=1,o=1,rot=0,i=0;
+if(p<.45){f=p/.45}else if(p<.75){f=1-(p-.45)/.3;i=1}else{f=0;i=2;var k=(p-.75)/.25;s=1-k;o=1-k*k;rot=k*40}
+sl.style.setProperty('--f',f);sc.style.setProperty('--s',s);sc.style.setProperty('--o',o);sc.style.setProperty('--r',rot+'deg');
+caps.forEach(function(c,j){c.classList.toggle('on',j===i)})}
+addEventListener('scroll',scroll,{passive:true});scroll();
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+/* chart */
+var g=document.getElementById('gr'),pl=document.getElementById('pl'),ar=document.getElementById('area'),dot=document.getElementById('dot'),cpd=document.getElementById('cpd'),yr=document.getElementById('yr'),mo=document.getElementById('mo'),cv=document.getElementById('cv');
+var mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],shown=false,cur=0,cm=0;
+function fmt(n){return Math.round(n).toLocaleString('en-IN')}
+function ease(el,from,to,set){var t0=performance.now();(function s(t){var k=clamp((t-t0)/900);set(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(s)})(t0)}
+function draw(){
+var d=+cpd.value,tot=d*365,pts=[];cv.textContent=fmt(d);
+for(var m=0;m<=12;m++)pts.push([40+m*45,260-(m/12)*220]);
+var path='M'+pts.map(function(p){return p[0]+' '+p[1]}).join(' L');
+pl.setAttribute('d',path);ar.setAttribute('d',path+' L580 260 L40 260Z');
+dot.setAttribute('cx',580);dot.setAttribute('cy',40);
+var gh='';for(var i=0;i<4;i++){var y=260-i*73;gh+='<line class="grid" x1="40" x2="580" y1="'+y+'" y2="'+y+'"/><text x="34" y="'+(y+4)+'" text-anchor="end">'+(i?(tot*i/3>=1000?Math.round(tot*i/3/1000)+'k':Math.round(tot*i/3)):0)+'</text>'}
+mn.forEach(function(n,m){if(m%2===0)gh+='<text x="'+(85+m*45)+'" y="285" text-anchor="middle">'+n+'</text>'});
+g.innerHTML=gh;
+ease(0,cur,tot,function(v){yr.firstChild.nodeValue=fmt(v)});ease(0,cm,d*30,function(v){mo.firstChild.nodeValue=fmt(v)});cur=tot;cm=d*30}
+function drawLine(){var L=pl.getTotalLength();pl.style.transition='none';pl.style.strokeDasharray=L;pl.style.strokeDashoffset=L;ar.style.opacity=0;dot.style.opacity=0;
+pl.getBoundingClientRect();pl.style.transition='stroke-dashoffset 2s ease';pl.style.strokeDashoffset=0;setTimeout(function(){ar.style.transition=dot.style.transition='opacity .6s';ar.style.opacity=1;dot.style.opacity=1},1900)}
+draw();
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!shown){shown=true;cur=0;cm=0;draw();drawLine();o.disconnect()}},{threshold:.4}).observe(document.getElementById('ch'));
+cpd.addEventListener('input',function(){if(shown){pl.style.strokeDasharray='none';draw()}});
+/* order */
+var n=document.getElementById('n'),f=document.getElementById('fl'),q=document.getElementById('q'),a=document.getElementById('wa');
+function u(){a.href='https://wa.me/919818192575?text='+encodeURIComponent('Hi Cup2Eat, I want to order '+q.value+' '+f.value+' cups. My name is '+n.value+'.')}
+[n,f,q].forEach(function(e){e.addEventListener('input',u)});u();
+})();
+</script>
+</body>
+</html>
